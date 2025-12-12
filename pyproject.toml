@@ -1,0 +1,43 @@
+[tool.poetry]
+name = "workflow-tasker"
+version = "0.1.0"
+description = "Event-driven workflow orchestration engine"
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.13"
+# Use latest versions to keep stack current; Poetry will resolve to newest releases
+fastapi = "*"
+uvicorn = { version = "*", extras = ["standard"] }
+pydantic = "*"
+pydantic-settings = "*"
+SQLAlchemy = "*"
+psycopg = {version = "*", extras=["binary"]}
+alembic = "*"
+redis = "*"
+python-dotenv = "*"
+orjson = "*"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "*"
+pytest-asyncio = "*"
+httpx = "*"
+mypy = "*"
+ruff = "*"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unused_configs = true
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
